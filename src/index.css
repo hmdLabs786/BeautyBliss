@@ -1,30 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #FAF7F2;
-  --bg-secondary: #F0EAE1;
-  --bg-espresso: #1C1917;
-  --accent-primary: #C88A8A;
-  --accent-primary-hover: #B37474;
-  --text-primary: #23201E;
-  --text-muted: #6E665F;
-  --accent-subtle: #C5A059;
-  --border-subtle: #DED6CA;
+  --bg-primary: #F7F1EC;
+  --bg-secondary: #EFE5DC;
+  --bg-obsidian: #110D0F;
+  --bg-velvet: #1B1417;
+  --accent-primary: #7A2838;
+  --accent-primary-hover: #5E1D2A;
+  --text-primary: #1A1416;
+  --text-muted: #5C4E52;
+  --accent-subtle: #D4AF37;
+  --border-subtle: #DED2C8;
 }
 
 @theme {
-  --color-bg-primary: #FAF7F2;
-  --color-bg-secondary: #F0EAE1;
-  --color-bg-espresso: #1C1917;
-  --color-accent-primary: #C88A8A;
-  --color-accent-primary-hover: #B37474;
-  --color-text-primary: #23201E;
-  --color-text-muted: #6E665F;
-  --color-accent-subtle: #C5A059;
-  --color-border-subtle: #DED6CA;
+  --color-bg-primary: #F7F1EC;
+  --color-bg-secondary: #EFE5DC;
+  --color-bg-espresso: #110D0F;
+  --color-bg-velvet: #1B1417;
+  --color-accent-primary: #7A2838;
+  --color-accent-primary-hover: #5E1D2A;
+  --color-text-primary: #1A1416;
+  --color-text-muted: #5C4E52;
+  --color-accent-subtle: #D4AF37;
+  --color-border-subtle: #DED2C8;
 
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
+  --font-poetic: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -42,6 +45,20 @@
   }
 }
 
+.font-poetic {
+  font-family: var(--font-poetic);
+}
+
+.bg-gold-metallic {
+  background: linear-gradient(135deg, #C69C4B 0%, #F1D799 50%, #A97C2E 100%);
+}
+
+.text-gold-metallic {
+  background: linear-gradient(135deg, #C69C4B 0%, #F1D799 50%, #A97C2E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 @keyframes editorial-marquee {
   0% {
     transform: translateX(0%);
@@ -54,5 +71,21 @@
 .animate-editorial-marquee {
   display: flex;
   width: max-content;
-  animation: editorial-marquee 32s linear infinite;
+  animation: editorial-marquee 34s linear infinite;
+}
+
+@keyframes ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 24s ease-in-out infinite;
 }
