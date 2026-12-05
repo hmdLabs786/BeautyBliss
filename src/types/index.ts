@@ -1,20 +1,31 @@
 export type ServiceCategory =
-  | 'Facials & Skin'
-  | 'Hair Artistry'
-  | 'Bridal & Editorial'
-  | 'Nails & Hands'
-  | 'Spa & Wellness';
+  | 'Hair & Styling'
+  | 'Skincare & Facials'
+  | 'Bridal & Makeup'
+  | 'Nails & Spa'
+  | 'Wellness & Massage';
+
+export type DayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+export interface WorkingHours {
+  isOpen: boolean;
+  startTime: string; // "HH:mm"
+  endTime: string; // "HH:mm"
+}
 
 export interface Service {
   id: string;
   slug: string;
   name: string;
   category: ServiceCategory;
-  description: string;
+  shortDescription: string;
+  fullDescription: string;
   durationMinutes: number;
   pricePKR: number;
-  featured?: boolean;
-  active: boolean;
+  isActive: boolean;
+  isFeatured: boolean;
+  benefits: string[];
+  imageUrl: string;
 }
 
 export interface Staff {
@@ -22,27 +33,32 @@ export interface Staff {
   name: string;
   role: string;
   bio: string;
-  specialties: ServiceCategory[];
-  workingDays: number[]; // 0 = Sunday, 6 = Saturday
-  active: boolean;
+  specialties: string[];
+  serviceIds: string[];
+  experienceYears: number;
+  avatarUrl: string;
+  isActive: boolean;
+  schedule: Record<DayOfWeek, WorkingHours>;
 }
 
-export type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'cancelled';
+export type BookingStatus = 'confirmed' | 'completed' | 'cancelled' | 'no-show';
 
 export interface Booking {
   id: string;
-  referenceCode: string;
+  referenceCode: string; // e.g. "BB-2026-4821"
+  serviceId: string;
+  serviceNameSnapshot: string;
+  priceSnapshotPKR: number;
+  durationSnapshotMinutes: number;
+  staffId: string;
+  staffNameSnapshot: string;
   customerName: string;
   customerPhone: string;
-  customerEmail: string;
-  serviceId: string;
-  staffId: string;
-  date: string; // YYYY-MM-DD
-  startTime: string; // HH:mm
-  endTime: string; // HH:mm
-  status: BookingStatus;
   notes?: string;
-  totalPricePKR: number;
+  date: string; // ISO "YYYY-MM-DD"
+  startTime: string; // "HH:mm"
+  endTime: string; // "HH:mm"
+  status: BookingStatus;
   createdAt: string;
 }
 
@@ -51,12 +67,17 @@ export interface BusinessSettings {
   tagline: string;
   address: string;
   phone: string;
+  whatsappNumber: string;
   email: string;
-  openingTime: string; // HH:mm
-  closingTime: string; // HH:mm
   slotIntervalMinutes: number;
-  currency: 'PKR';
+  bufferMinutes: number;
+  advanceBookingDays: number;
+  cancellationPolicy: string;
+  openingHours: Record<DayOfWeek, WorkingHours>;
+  demoDisclaimer: string;
 }
+
+export type ActivityEntityType = 'booking' | 'service' | 'staff' | 'settings';
 
 export interface ActivityLog {
   id: string;
@@ -64,4 +85,5 @@ export interface ActivityLog {
   actor: 'Customer' | 'Admin' | 'System';
   action: string;
   details: string;
+  entityType: ActivityEntityType;
 }
