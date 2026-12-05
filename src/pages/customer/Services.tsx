@@ -3,19 +3,19 @@ import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { useBeautyBliss } from '../../context/BeautyBlissContext';
 import type { ServiceCategory } from '../../types';
-import { PageWrapper } from '../../components/layout/PageWrapper';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { EditorialImage } from '../../components/ui/EditorialImage';
+import { MorphFilterTabs, StaggerReveal, Tilt3DCard } from '../../components/ui/MotionPrimitives';
 import { formatDuration, formatPKR } from '../../utils/formatters';
 
-const CATEGORIES: Array<'All' | ServiceCategory> = [
-  'All',
-  'Hair & Styling',
-  'Skincare & Facials',
-  'Bridal & Makeup',
-  'Nails & Spa',
-  'Wellness & Massage',
+const CATEGORY_TABS: Array<{ value: 'All' | ServiceCategory; label: string }> = [
+  { value: 'All', label: 'All' },
+  { value: 'Bridal & Makeup', label: 'Bridal & Makeup' },
+  { value: 'Skincare & Facials', label: 'Skincare & Facials' },
+  { value: 'Hair & Styling', label: 'Hair & Styling' },
+  { value: 'Nails & Spa', label: 'Nails & Spa' },
+  { value: 'Wellness & Massage', label: 'Wellness & Massage' },
 ];
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'duration';
@@ -55,135 +55,130 @@ export const Services: React.FC = () => {
   };
 
   return (
-    <PageWrapper>
-      <div className="border-b border-border-subtle pb-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-accent-subtle">
-          Treatment Menu
-        </p>
-        <h1 className="mt-2 font-editorial text-4xl font-semibold text-text-primary sm:text-5xl">
-          Curated Services &amp; Rituals
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm text-text-muted">
-          Every ritual is performed in private suites using clinical-grade botanicals and tailored
-          to Karachi&apos;s climate.
-        </p>
-      </div>
-
-      {/* Filters & Search */}
-      <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                selectedCategory === cat
-                  ? 'bg-accent-primary text-white'
-                  : 'border border-border-subtle bg-white/60 text-text-muted hover:border-accent-primary hover:text-text-primary'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search treatments..."
-              aria-label="Search treatments"
-              className="w-full rounded-full border border-border-subtle bg-white/80 py-2 pl-10 pr-4 text-xs text-text-primary placeholder:text-text-muted/60 focus:border-accent-primary focus:outline-none sm:w-56"
-            />
-          </div>
-
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as SortOption)}
-            aria-label="Sort treatments"
-            className="rounded-full border border-border-subtle bg-white/80 px-4 py-2 text-xs text-text-primary focus:border-accent-primary focus:outline-none cursor-pointer"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="duration">Duration: Shortest First</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Results */}
-      {filteredServices.length === 0 ? (
-        <div className="mt-14 rounded-3xl border border-border-subtle bg-bg-secondary/40 p-12 text-center">
-          <p className="font-editorial text-2xl font-semibold text-text-primary">
-            No matching treatments found
+    <div className="bg-alabaster-glow min-h-screen">
+      {/* Dark Aurelia Header */}
+      <section className="bg-[#0D0A0C] py-14 text-bg-primary">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <p className="font-syne text-[11px] font-bold uppercase tracking-[0.26em] text-accent-subtle">
+            Treatment Menu
           </p>
-          <p className="mt-2 text-sm text-text-muted">
-            Try adjusting your search or clearing the category filter.
+          <h1 className="mt-2 font-editorial text-5xl text-bg-primary sm:text-6xl">
+            Curated Services &amp; <span className="italic text-aurelia-gold">Rituals</span>
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm text-bg-primary/70">
+            Every ritual is performed in private, sound-softened suites using clinical-grade
+            botanicals and bespoke artistry.
           </p>
-          <Button variant="outline" className="mt-6" onClick={resetFilters}>
-            Reset Filters
-          </Button>
         </div>
-      ) : (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredServices.map((service) => (
-            <div
-              key={service.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white/70 transition-colors hover:border-accent-primary/50"
-            >
-              <Link
-                to={`/services/${service.slug}`}
-                className="aspect-[4/3] overflow-hidden bg-bg-secondary"
-              >
-                <EditorialImage
-                  src={service.imageUrl}
-                  alt={service.name}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </Link>
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant="muted" className="text-[11px]">
-                    {service.category}
-                  </Badge>
-                  <span className="text-xs text-text-muted">
-                    {formatDuration(service.durationMinutes)}
-                  </span>
-                </div>
+      </section>
 
-                <Link to={`/services/${service.slug}`}>
-                  <h2 className="mt-3 font-editorial text-2xl font-semibold text-text-primary group-hover:text-accent-primary-hover transition-colors">
-                    {service.name}
-                  </h2>
-                </Link>
-                <p className="mt-2 flex-1 text-xs leading-relaxed text-text-muted">
-                  {service.shortDescription}
-                </p>
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 py-12">
+        {/* Morphing Category Tabs & Search */}
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <MorphFilterTabs
+            items={CATEGORY_TABS}
+            activeValue={selectedCategory}
+            onChange={setSelectedCategory}
+            layoutId="servicesCategoryPill"
+          />
 
-                <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-4">
-                  <span className="text-sm font-semibold text-text-primary">
-                    {formatPKR(service.pricePKR)}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <Link to={`/services/${service.slug}`}>
-                      <Button variant="ghost" size="sm">
-                        View Details
-                      </Button>
-                    </Link>
-                    <Link to={`/book?serviceId=${service.id}`}>
-                      <Button size="sm">Book Now</Button>
-                    </Link>
-                  </div>
-                </div>
-              </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search treatments..."
+                aria-label="Search treatments"
+                className="min-h-[42px] w-full rounded-full border border-border-subtle bg-white/80 py-2 pl-10 pr-4 text-xs text-text-primary placeholder:text-text-muted/60 focus:border-accent-primary focus:outline-none sm:w-56"
+              />
             </div>
-          ))}
+
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              aria-label="Sort treatments"
+              className="min-h-[42px] rounded-full border border-border-subtle bg-white/80 px-4 py-2 text-xs text-text-primary focus:border-accent-primary focus:outline-none cursor-pointer"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="duration">Duration: Shortest First</option>
+            </select>
+          </div>
         </div>
-      )}
-    </PageWrapper>
+
+        {/* Results */}
+        {filteredServices.length === 0 ? (
+          <div className="glass-light mt-14 rounded-3xl p-12 text-center">
+            <p className="font-editorial text-3xl text-text-primary">No matching treatments found</p>
+            <p className="mt-2 text-sm text-text-muted">
+              Try adjusting your search or clearing the category filter.
+            </p>
+            <Button variant="outline" className="mt-6" onClick={resetFilters}>
+              Reset Filters
+            </Button>
+          </div>
+        ) : (
+          <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredServices.map((service, idx) => (
+              <StaggerReveal key={service.id} delay={(idx % 3) * 0.06}>
+                <Tilt3DCard className="glass-light flex h-full flex-col overflow-hidden rounded-3xl p-3.5">
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-bg-secondary"
+                  >
+                    <EditorialImage
+                      src={service.imageUrl}
+                      alt={service.name}
+                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                    <span className="absolute top-3 right-3 rounded-full bg-[#0D0A0C]/90 px-3 py-1 text-xs font-semibold text-accent-subtle">
+                      {formatPKR(service.pricePKR)}
+                    </span>
+                  </Link>
+
+                  <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge variant="muted" className="text-[10px]">
+                        {service.category}
+                      </Badge>
+                      <span className="text-xs font-medium text-text-muted">
+                        {formatDuration(service.durationMinutes)}
+                      </span>
+                    </div>
+
+                    <Link to={`/services/${service.slug}`}>
+                      <h2 className="mt-3 font-editorial text-2xl leading-snug text-text-primary hover:text-accent-primary transition-colors">
+                        {service.name}
+                      </h2>
+                    </Link>
+                    <p className="mt-1.5 flex-1 text-xs leading-relaxed text-text-muted">
+                      {service.shortDescription}
+                    </p>
+
+                    <div className="mt-5 flex items-center justify-between gap-2 border-t border-border-subtle pt-4">
+                      <Link
+                        to={`/services/${service.slug}`}
+                        className="text-xs font-semibold uppercase tracking-wider text-text-muted hover:text-text-primary transition-colors"
+                      >
+                        Details →
+                      </Link>
+                      <Link
+                        to={`/book?serviceId=${service.id}`}
+                        className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#0D0A0C] px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-bg-primary hover:bg-accent-primary transition-colors"
+                      >
+                        Book Now
+                      </Link>
+                    </div>
+                  </div>
+                </Tilt3DCard>
+              </StaggerReveal>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   );
 };

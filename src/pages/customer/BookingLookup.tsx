@@ -4,12 +4,11 @@ import { AlertCircle, Calendar, Clock, MapPin, Search } from 'lucide-react';
 import { useBeautyBliss } from '../../context/BeautyBlissContext';
 import { DEMO_LOOKUP_SAMPLES } from '../../data/mockData';
 import type { BookingStatus } from '../../types';
-import { PageWrapper } from '../../components/layout/PageWrapper';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Modal } from '../../components/ui/Modal';
+import { Tilt3DCard } from '../../components/ui/MotionPrimitives';
 import { formatPKR, formatTime12h, getTodayISO, normalizePKPhone } from '../../utils/formatters';
 
 const STATUS_BADGE: Record<BookingStatus, { label: string; variant: 'success' | 'gold' | 'muted' | 'rose' }> = {
@@ -74,23 +73,26 @@ export const BookingLookup: React.FC = () => {
   };
 
   return (
-    <PageWrapper>
-      <div className="mx-auto max-w-2xl">
-        <div className="border-b border-border-subtle pb-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent-subtle">
+    <div className="bg-alabaster-glow min-h-screen pb-20">
+      {/* Dark Aurelia Header */}
+      <section className="bg-[#0D0A0C] py-14 text-bg-primary">
+        <div className="mx-auto max-w-2xl px-5 text-center">
+          <p className="font-syne text-[11px] font-bold uppercase tracking-[0.26em] text-accent-subtle">
             Guest Concierge
           </p>
-          <h1 className="mt-1 font-editorial text-4xl font-semibold text-text-primary">
-            Find Your Booking
+          <h1 className="mt-2 font-editorial text-5xl text-bg-primary">
+            Find Your <span className="italic text-aurelia-gold">Reservation</span>
           </h1>
-          <p className="mt-2 text-sm text-text-muted">
-            Enter your booking reference and mobile number to view or manage your reservation.
+          <p className="mt-2 text-sm text-bg-primary/70">
+            Enter your booking reference and mobile number to view your VIP pass.
           </p>
         </div>
+      </section>
 
+      <div className="mx-auto max-w-2xl px-5 py-10">
         {/* Demo Quick-Fill */}
-        <div className="mt-6 rounded-2xl border border-border-subtle bg-bg-secondary/50 p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+        <div className="glass-light rounded-2xl p-4">
+          <p className="font-syne text-[10px] font-bold uppercase tracking-wider text-text-muted">
             Try Demo Sample Bookings
           </p>
           <div className="mt-2.5 flex flex-wrap gap-2">
@@ -99,7 +101,7 @@ export const BookingLookup: React.FC = () => {
                 key={sample.referenceCode}
                 type="button"
                 onClick={() => handleQuickSample(sample.referenceCode, sample.phone)}
-                className="rounded-full border border-border-subtle bg-white px-3 py-1 text-xs text-text-primary hover:border-accent-primary transition-colors cursor-pointer"
+                className="rounded-full border border-border-subtle bg-white px-3 py-1.5 text-xs text-text-primary hover:border-accent-primary transition-colors cursor-pointer"
               >
                 {sample.label} ({sample.referenceCode})
               </button>
@@ -108,7 +110,7 @@ export const BookingLookup: React.FC = () => {
         </div>
 
         {/* Lookup Form */}
-        <Card className="mt-6">
+        <div className="glass-light mt-6 rounded-3xl p-6">
           <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
             <Input
               label="Booking Reference"
@@ -125,13 +127,13 @@ export const BookingLookup: React.FC = () => {
               required
             />
             <div className="sm:col-span-2">
-              <Button type="submit" className="w-full">
+              <Button type="submit" className="w-full min-h-[46px]">
                 <Search className="h-4 w-4" />
                 Retrieve Reservation
               </Button>
             </div>
           </form>
-        </Card>
+        </div>
 
         {/* Not Found */}
         {searched && !matchedBooking && (
@@ -144,13 +146,15 @@ export const BookingLookup: React.FC = () => {
           </div>
         )}
 
-        {/* Appointment Pass */}
+        {/* 3D VIP Reservation Pass */}
         {matchedBooking && (
-          <Card className="mt-8 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+          <Tilt3DCard className="glass-dark mt-8 space-y-5 rounded-3xl p-7 text-bg-primary">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-accent-subtle/20 pb-4">
               <div>
-                <p className="text-xs uppercase tracking-wider text-text-muted">Reference</p>
-                <p className="font-mono text-base font-semibold text-text-primary">
+                <p className="font-syne text-[10px] font-bold uppercase tracking-[0.22em] text-accent-subtle">
+                  VIP Reservation Pass
+                </p>
+                <p className="mt-1 font-mono text-base font-semibold text-bg-primary">
                   {matchedBooking.referenceCode}
                 </p>
               </div>
@@ -161,48 +165,48 @@ export const BookingLookup: React.FC = () => {
 
             <div className="space-y-2.5 text-sm">
               <div className="flex justify-between">
-                <span className="text-text-muted">Treatment</span>
-                <span className="font-medium text-text-primary">
+                <span className="text-bg-primary/65">Treatment</span>
+                <span className="font-medium text-bg-primary">
                   {matchedBooking.serviceNameSnapshot}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-text-muted">Specialist</span>
-                <span className="font-medium text-text-primary">
+                <span className="text-bg-primary/65">Specialist</span>
+                <span className="font-medium text-bg-primary">
                   {matchedBooking.staffNameSnapshot}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="inline-flex items-center gap-1.5 text-text-muted">
-                  <Calendar className="h-3.5 w-3.5" /> Date
+                <span className="inline-flex items-center gap-1.5 text-bg-primary/65">
+                  <Calendar className="h-3.5 w-3.5 text-accent-subtle" /> Date
                 </span>
-                <span className="font-medium text-text-primary">{matchedBooking.date}</span>
+                <span className="font-medium text-bg-primary">{matchedBooking.date}</span>
               </div>
               <div className="flex justify-between">
-                <span className="inline-flex items-center gap-1.5 text-text-muted">
-                  <Clock className="h-3.5 w-3.5" /> Time
+                <span className="inline-flex items-center gap-1.5 text-bg-primary/65">
+                  <Clock className="h-3.5 w-3.5 text-accent-subtle" /> Time
                 </span>
-                <span className="font-medium text-text-primary">
+                <span className="font-medium text-bg-primary">
                   {formatTime12h(matchedBooking.startTime)} – {formatTime12h(matchedBooking.endTime)}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-border-subtle pt-3">
-                <span className="font-medium text-text-primary">Total</span>
-                <span className="font-semibold text-text-primary">
+              <div className="flex justify-between border-t border-accent-subtle/20 pt-3">
+                <span className="font-medium text-bg-primary">Total</span>
+                <span className="font-syne text-lg font-bold text-accent-subtle">
                   {formatPKR(matchedBooking.priceSnapshotPKR)}
                 </span>
               </div>
               {matchedBooking.notes && (
-                <p className="rounded-xl bg-bg-secondary/50 p-3 text-xs text-text-muted">
+                <p className="rounded-xl bg-white/5 p-3 text-xs text-bg-primary/75">
                   <strong>Notes:</strong> {matchedBooking.notes}
                 </p>
               )}
             </div>
 
-            <div className="flex items-start gap-2 border-t border-border-subtle pt-4 text-xs text-text-muted">
+            <div className="flex items-start gap-2 border-t border-accent-subtle/20 pt-4 text-xs text-bg-primary/65">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-subtle" />
               <div>
-                <p className="font-medium text-text-primary">{settings.address}</p>
+                <p className="font-medium text-bg-primary">{settings.address}</p>
                 <p className="mt-0.5">{settings.cancellationPolicy}</p>
               </div>
             </div>
@@ -211,14 +215,14 @@ export const BookingLookup: React.FC = () => {
               <div className="pt-2">
                 <Button
                   variant="outline"
-                  className="w-full border-red-200 text-red-700 hover:bg-red-50 hover:border-red-300"
+                  className="w-full border-red-400/40 text-red-300 hover:bg-red-950/50"
                   onClick={() => setCancelModalOpen(true)}
                 >
                   Cancel Appointment
                 </Button>
               </div>
             )}
-          </Card>
+          </Tilt3DCard>
         )}
       </div>
 
@@ -236,14 +240,11 @@ export const BookingLookup: React.FC = () => {
           <Button variant="ghost" onClick={() => setCancelModalOpen(false)}>
             Keep Appointment
           </Button>
-          <Button
-            className="bg-red-600 hover:bg-red-700"
-            onClick={handleConfirmCancel}
-          >
+          <Button className="bg-red-600 hover:bg-red-700" onClick={handleConfirmCancel}>
             Confirm Cancellation
           </Button>
         </div>
       </Modal>
-    </PageWrapper>
+    </div>
   );
 };
