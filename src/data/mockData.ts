@@ -62,7 +62,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Instant glass-skin luminosity',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_sculpt_facial',
@@ -82,7 +82,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Boosts micro-circulation',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_balayage',
@@ -102,7 +102,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Includes signature blowout',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_keratin',
@@ -122,7 +122,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Cuts daily styling time in half',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_blowout',
@@ -142,7 +142,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Heat-protected mirror finish',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_bridal_couture',
@@ -162,7 +162,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Dedicated bridal suite privacy',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_party_glam',
@@ -182,7 +182,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Includes hair styling',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_gel_mani',
@@ -202,7 +202,7 @@ export const INITIAL_SERVICES: Service[] = [
       '10-free non-toxic gel formulas',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_spa_pedi',
@@ -222,7 +222,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Includes warm towel wrap',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_hammam',
@@ -242,7 +242,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Calms the nervous system',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
   {
     id: 'srv_aromatherapy',
@@ -262,7 +262,7 @@ export const INITIAL_SERVICES: Service[] = [
       'Custom essential oil blend',
     ],
     imageUrl:
-      'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800w=900&q=80q=75',
   },
 ];
 
@@ -290,7 +290,7 @@ export const INITIAL_STAFF: Staff[] = [
     serviceIds: ['srv_bridal_couture', 'srv_party_glam', 'srv_blowout'],
     experienceYears: 11,
     avatarUrl:
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80',
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500w=500&q=80q=75',
     isActive: true,
     schedule: makeSchedule([1]), // Off Monday
   },
@@ -303,7 +303,7 @@ export const INITIAL_STAFF: Staff[] = [
     serviceIds: ['srv_hydrafacial', 'srv_sculpt_facial', 'srv_hammam', 'srv_aromatherapy'],
     experienceYears: 8,
     avatarUrl:
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80',
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500w=500&q=80q=75',
     isActive: true,
     schedule: makeSchedule([1, 0]), // Off Mon & Sun
   },
@@ -316,7 +316,7 @@ export const INITIAL_STAFF: Staff[] = [
     serviceIds: ['srv_balayage', 'srv_keratin', 'srv_blowout', 'srv_gel_mani', 'srv_spa_pedi'],
     experienceYears: 7,
     avatarUrl:
-      'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=500&q=80',
+      'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=500w=500&q=80q=75',
     isActive: true,
     schedule: makeSchedule([1, 3]), // Off Mon & Wed
   },
@@ -329,7 +329,7 @@ export const INITIAL_STAFF: Staff[] = [
     serviceIds: ['srv_hammam', 'srv_aromatherapy', 'srv_gel_mani', 'srv_spa_pedi'],
     experienceYears: 6,
     avatarUrl:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80',
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500w=500&q=80q=75',
     isActive: true,
     schedule: makeSchedule([1]), // Off Monday
   },

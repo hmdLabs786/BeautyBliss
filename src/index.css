@@ -3,37 +3,56 @@
 :root {
   --bg-primary: #FAF7F2;
   --bg-secondary: #F0EAE1;
+  --bg-espresso: #1C1917;
   --accent-primary: #C88A8A;
   --accent-primary-hover: #B37474;
   --text-primary: #23201E;
   --text-muted: #6E665F;
   --accent-subtle: #C5A059;
-  --border-subtle: #E4DDD3;
+  --border-subtle: #DED6CA;
 }
 
 @theme {
   --color-bg-primary: #FAF7F2;
   --color-bg-secondary: #F0EAE1;
+  --color-bg-espresso: #1C1917;
   --color-accent-primary: #C88A8A;
   --color-accent-primary-hover: #B37474;
   --color-text-primary: #23201E;
   --color-text-muted: #6E665F;
   --color-accent-subtle: #C5A059;
-  --color-border-subtle: #E4DDD3;
+  --color-border-subtle: #DED6CA;
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     background-color: var(--bg-primary);
     color: var(--text-primary);
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-editorial {
     font-family: var(--font-serif);
   }
+}
+
+@keyframes editorial-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-editorial-marquee {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 32s linear infinite;
 }

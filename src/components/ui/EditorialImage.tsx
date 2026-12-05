@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Sparkles } from 'lucide-react';
 
 interface EditorialImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackLabel?: string;
+  priority?: boolean;
 }
 
 export const EditorialImage: React.FC<EditorialImageProps> = ({
@@ -10,6 +10,7 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
   alt,
   className = '',
   fallbackLabel,
+  priority = false,
   ...props
 }) => {
   const [hasError, setHasError] = useState(false);
@@ -21,9 +22,8 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
         role="img"
         aria-label={alt}
       >
-        <Sparkles className="h-6 w-6 text-accent-subtle/70 mb-2" />
         <span className="font-editorial text-sm italic tracking-wide">
-          {fallbackLabel || alt || 'BeautyBliss Studio'}
+          {fallbackLabel || alt || 'BeautyBliss Atelier'}
         </span>
       </div>
     );
@@ -35,7 +35,9 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
       alt={alt}
       onError={() => setHasError(true)}
       className={className}
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : 'auto'}
       {...props}
     />
   );

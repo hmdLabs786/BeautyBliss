@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, MapPin, Clock, Sparkles } from 'lucide-react';
+import { Clock, MapPin, MessageCircle } from 'lucide-react';
 import { useBeautyBliss } from '../../context/BeautyBlissContext';
 import { formatTime12h } from '../../utils/formatters';
+import { BrandMonogram } from '../ui/BrandMonogram';
 
 export const CustomerFooter: React.FC = () => {
   const { settings } = useBeautyBliss();
@@ -15,34 +16,27 @@ export const CustomerFooter: React.FC = () => {
   const sunHours = settings.openingHours[0];
 
   return (
-    <footer className="border-t border-border-subtle bg-bg-secondary/60 text-sm text-text-muted">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4">
-        {/* Brand */}
+    <footer className="border-t border-border-subtle bg-bg-espresso text-sm text-bg-primary/75">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-4">
         <div className="md:col-span-1">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-accent-subtle" />
-            <span className="font-editorial text-2xl font-semibold text-text-primary">
-              {settings.studioName}
-            </span>
-          </div>
-          <p className="mt-2 text-xs leading-relaxed text-text-muted">{settings.tagline}</p>
+          <BrandMonogram light />
+          <p className="mt-4 text-xs leading-relaxed text-bg-primary/65">{settings.tagline}</p>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-primary px-4 py-2 text-xs font-medium text-text-primary hover:border-accent-primary hover:text-accent-primary-hover transition-colors"
+            className="mt-5 inline-flex min-h-[44px] items-center gap-2 border border-bg-primary/25 px-4 py-2 text-xs font-medium uppercase tracking-wider text-bg-primary hover:border-accent-subtle hover:text-accent-subtle transition-colors"
           >
-            <MessageCircle className="h-3.5 w-3.5 text-accent-primary" />
+            <MessageCircle className="h-3.5 w-3.5 text-accent-subtle" />
             WhatsApp Concierge
           </a>
         </div>
 
-        {/* Location */}
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-text-primary">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-subtle">
             Sanctuary
           </h3>
-          <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed">
+          <div className="mt-4 flex items-start gap-2 text-xs leading-relaxed">
             <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-subtle" />
             <span>{settings.address}</span>
           </div>
@@ -50,12 +44,11 @@ export const CustomerFooter: React.FC = () => {
           <p className="mt-1 text-xs">{settings.email}</p>
         </div>
 
-        {/* Hours */}
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-text-primary">
-            Studio Hours
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-subtle">
+            Atelier Hours
           </h3>
-          <div className="mt-3 space-y-1.5 text-xs">
+          <div className="mt-4 space-y-1.5 text-xs">
             <div className="flex items-center gap-2">
               <Clock className="h-3.5 w-3.5 text-accent-subtle" />
               <span>
@@ -71,46 +64,45 @@ export const CustomerFooter: React.FC = () => {
                 ? `${formatTime12h(sunHours.startTime)} – ${formatTime12h(sunHours.endTime)}`
                 : 'Closed'}
             </p>
-            <p className="pl-5 text-text-muted/80">Monday: Studio Rest Day</p>
+            <p className="pl-5 text-bg-primary/50">Monday: Studio Rest Day</p>
           </div>
         </div>
 
-        {/* Navigation */}
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-text-primary">
-            Explore
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-subtle">
+            Navigation
           </h3>
-          <ul className="mt-3 space-y-2 text-xs">
+          <ul className="mt-4 space-y-2.5 text-xs">
             <li>
-              <Link to="/services" className="hover:text-text-primary transition-colors">
+              <Link to="/services" className="hover:text-bg-primary transition-colors">
                 Services Menu
               </Link>
             </li>
             <li>
-              <Link to="/staff" className="hover:text-text-primary transition-colors">
+              <Link to="/staff" className="hover:text-bg-primary transition-colors">
                 Our Specialists
               </Link>
             </li>
             <li>
-              <Link to="/book" className="hover:text-text-primary transition-colors">
+              <Link to="/book" className="hover:text-bg-primary transition-colors">
                 Book Appointment
               </Link>
             </li>
             <li>
-              <Link to="/lookup" className="hover:text-text-primary transition-colors">
+              <Link to="/lookup" className="hover:text-bg-primary transition-colors">
                 Find My Booking
               </Link>
             </li>
             <li>
-              <Link to="/admin" className="font-medium text-accent-primary-hover hover:underline">
-                Admin Dashboard →
+              <Link to="/admin" className="font-medium text-accent-subtle hover:underline">
+                Admin Console →
               </Link>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-border-subtle px-6 py-4 text-center text-[11px] text-text-muted">
+      <div className="border-t border-bg-primary/10 px-6 py-4 text-center text-[11px] text-bg-primary/55">
         {settings.demoDisclaimer}
       </div>
     </footer>

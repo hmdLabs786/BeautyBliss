@@ -726,6 +726,34 @@ export const BookAppointment: React.FC = () => {
           </Card>
         </aside>
       </div>
+
+      {/* Mobile / Tablet Sticky Bottom Summary Bar */}
+      {selectedService && (
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between border-t border-border-subtle bg-bg-primary/95 px-5 py-3 backdrop-blur-md lg:hidden">
+          <div className="min-w-0 pr-3">
+            <p className="truncate text-xs font-semibold text-text-primary">
+              {selectedService.name}
+            </p>
+            <p className="text-[11px] text-text-muted">
+              {formatPKR(selectedService.pricePKR)} · {formatDuration(selectedService.durationMinutes)}
+            </p>
+          </div>
+          {step === 5 ? (
+            <Button size="sm" className="min-h-[44px] shrink-0" onClick={handleConfirmBooking}>
+              Confirm
+            </Button>
+          ) : (
+            <Button
+              size="sm"
+              className="min-h-[44px] shrink-0"
+              disabled={(step === 3 && !selectedTime) || step === 4}
+              onClick={() => setStep((prev) => Math.min(5, prev + 1))}
+            >
+              Continue
+            </Button>
+          )}
+        </div>
+      )}
     </PageWrapper>
   );
 };

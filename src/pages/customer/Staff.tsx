@@ -62,9 +62,9 @@ export const Staff: React.FC = () => {
           return (
             <div
               key={member.id}
-              className="flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-white/70 p-6 sm:flex-row sm:gap-6"
+              className="flex flex-col overflow-hidden border border-border-subtle bg-white/70 p-6 lg:flex-row lg:gap-6"
             >
-              <div className="aspect-square w-full shrink-0 overflow-hidden rounded-2xl bg-bg-secondary sm:w-44">
+              <div className="aspect-square w-full shrink-0 overflow-hidden bg-bg-secondary lg:w-48">
                 <EditorialImage
                   src={member.avatarUrl}
                   alt={member.name}

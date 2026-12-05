@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { BeautyBlissProvider } from './context/BeautyBlissContext';
 
@@ -38,13 +38,27 @@ import { Staff } from './pages/customer/Staff';
 import { BookAppointment } from './pages/customer/BookAppointment';
 import { BookingLookup } from './pages/customer/BookingLookup';
 
-import { DashboardOverview } from './pages/admin/DashboardOverview';
-import { AppointmentsManager } from './pages/admin/AppointmentsManager';
-import { ScheduleCalendar } from './pages/admin/ScheduleCalendar';
-import { ServicesManager } from './pages/admin/ServicesManager';
-import { StaffManager } from './pages/admin/StaffManager';
-import { BusinessSettings } from './pages/admin/BusinessSettings';
-import { ActivityLogs } from './pages/admin/ActivityLogs';
+const DashboardOverview = lazy(() =>
+  import('./pages/admin/DashboardOverview').then((m) => ({ default: m.DashboardOverview })),
+);
+const AppointmentsManager = lazy(() =>
+  import('./pages/admin/AppointmentsManager').then((m) => ({ default: m.AppointmentsManager })),
+);
+const ScheduleCalendar = lazy(() =>
+  import('./pages/admin/ScheduleCalendar').then((m) => ({ default: m.ScheduleCalendar })),
+);
+const ServicesManager = lazy(() =>
+  import('./pages/admin/ServicesManager').then((m) => ({ default: m.ServicesManager })),
+);
+const StaffManager = lazy(() =>
+  import('./pages/admin/StaffManager').then((m) => ({ default: m.StaffManager })),
+);
+const BusinessSettings = lazy(() =>
+  import('./pages/admin/BusinessSettings').then((m) => ({ default: m.BusinessSettings })),
+);
+const ActivityLogs = lazy(() =>
+  import('./pages/admin/ActivityLogs').then((m) => ({ default: m.ActivityLogs })),
+);
 
 const CustomerLayout: React.FC = () => (
   <div className="flex min-h-screen flex-col bg-bg-primary text-text-primary">
@@ -60,7 +74,15 @@ const AdminLayout: React.FC = () => (
   <div className="flex min-h-screen bg-bg-primary text-text-primary">
     <AdminSidebar />
     <main className="flex-1 p-6 pt-20 lg:p-8 lg:pt-8">
-      <Outlet />
+      <Suspense
+        fallback={
+          <div className="flex h-64 items-center justify-center text-xs uppercase tracking-widest text-text-muted">
+            Loading Studio Console...
+          </div>
+        }
+      >
+        <Outlet />
+      </Suspense>
     </main>
   </div>
 );
