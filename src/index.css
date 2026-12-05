@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #F8F3EE;
-  --bg-secondary: #EFE5DC;
-  --bg-obsidian: #0D0A0C;
-  --bg-elevated: #161014;
-  --bg-velvet: #21171D;
-  --accent-primary: #B84A62;
-  --accent-primary-hover: #99394E;
+  --bg-primary: #FBF7F3;
+  --bg-secondary: #F2E8DF;
+  --bg-obsidian: #14090D;
+  --bg-crimson: #3D0E1E;
+  --bg-velvet: #5C162E;
+  --accent-primary: #5C162E;
+  --accent-primary-hover: #3D0E1E;
   --text-primary: #1A1416;
   --text-muted: #5C4E52;
-  --accent-subtle: #E8C589;
+  --accent-subtle: #D4AF37;
   --border-subtle: rgba(26, 20, 22, 0.12);
 }
 
 @theme {
-  --color-bg-primary: #F8F3EE;
-  --color-bg-secondary: #EFE5DC;
-  --color-bg-espresso: #0D0A0C;
-  --color-bg-velvet: #21171D;
-  --color-accent-primary: #B84A62;
-  --color-accent-primary-hover: #99394E;
+  --color-bg-primary: #FBF7F3;
+  --color-bg-secondary: #F2E8DF;
+  --color-bg-espresso: #14090D;
+  --color-bg-velvet: #3D0E1E;
+  --color-accent-primary: #5C162E;
+  --color-accent-primary-hover: #3D0E1E;
   --color-text-primary: #1A1416;
   --color-text-muted: #5C4E52;
-  --color-accent-subtle: #E8C589;
+  --color-accent-subtle: #D4AF37;
   --color-border-subtle: rgba(26, 20, 22, 0.12);
 
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -93,4 +93,17 @@
   display: flex;
   width: max-content;
   animation: editorial-marquee 32s linear infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 45s linear infinite;
 }
