@@ -33,7 +33,7 @@ const CustomerLayout: React.FC = () => (
 const AdminLayout: React.FC = () => (
   <div className="flex min-h-screen bg-bg-primary text-text-primary">
     <AdminSidebar />
-    <main className="flex-1 p-8">
+    <main className="flex-1 p-6 pt-20 lg:p-8 lg:pt-8">
       <Outlet />
     </main>
   </div>
