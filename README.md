@@ -1,32 +1,41 @@
-# React + TypeScript + Vite
+# BeautyBliss — Luxury Beauty & Wellness Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> **Portfolio Showcase Project** built for **Sitely Digital Studio, Karachi**.  
+> All services, PKR pricing, specialist profiles, and bookings are sample demonstration data.
 
-Currently, two official plugins are available:
+BeautyBliss is a quiet-luxury, editorial-style appointment booking web application and studio operations dashboard for a fictional beauty and wellness sanctuary in Clifton Block 4, Karachi.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Key Features
 
-## React Compiler
+### Customer Experience (`/`)
+- **Editorial Homepage**: Asymmetric hero, studio philosophy, featured rituals, specialist preview, sample client reviews, and live studio hours.
+- **Services Catalog (`/services` & `/services/:slug`)**: Category filtering, live search, sorting, treatment detail pages, and qualified specialist matching.
+- **Specialists Directory (`/staff`)**: Profiles with dynamic weekly schedule summaries and direct booking links.
+- **5-Step Appointment Booking (`/book`)**: URL pre-selection (`?serviceId=...&staffId=...`), **"Any Available Specialist"** resolution, real-time slot calculation with buffer & conflict prevention, Pakistani mobile validation, and instant confirmation receipt.
+- **Booking Lookup (`/lookup`)**: Case-insensitive reference + normalized Pakistani phone lookup with one-click demo sample presets and self-service cancellation.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Admin Dashboard (`/admin`)
+- **Executive Overview (`/admin`)**: Dynamic KPI cards (Today's Appointments, Upcoming, Completed, Sample PKR Revenue), Today's Schedule Feed, and Recent Activity.
+- **Appointments Manager (`/admin/appointments`)**: Search, multi-facet filters, responsive table/cards, status updates, and Walk-In / Manual Booking modal.
+- **Schedule Calendar (`/admin/schedule`)**: Date navigator with specialist day-column timeline (`10:00`–`20:00`) and click-to-book empty slots.
+- **Services & Staff Managers (`/admin/services`, `/admin/staff`)**: Full CRUD, active/featured toggles, treatment assignments, and 7-day shift editors.
+- **Studio Settings & Activity Log (`/admin/settings`, `/admin/logs`)**: Editable studio hours, slot intervals, buffer minutes, and full audit trail.
 
-## Expanding the Oxlint configuration
+## Tech Stack
+- **Frontend**: React 19, TypeScript, Vite
+- **Styling**: Tailwind CSS v4 (`Cormorant Garamond` + `Plus Jakarta Sans`)
+- **Routing & Motion**: `react-router-dom`, `framer-motion`, `lucide-react`
+- **State & Persistence**: React Context + `localStorage` abstraction (`src/services/storageService.ts`)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Local Setup
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+To create a production build:
+
+```bash
+npm run build
+```

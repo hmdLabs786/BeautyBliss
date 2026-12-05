@@ -1,6 +1,32 @@
-import React from 'react';
-import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { BeautyBlissProvider } from './context/BeautyBlissContext';
+
+const RouteTitleUpdater: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      '/': 'BeautyBliss | Luxury Beauty & Wellness Studio',
+      '/services': 'Services | BeautyBliss',
+      '/staff': 'Our Specialists | BeautyBliss',
+      '/book': 'Book Appointment | BeautyBliss',
+      '/lookup': 'Find Booking | BeautyBliss',
+      '/admin': 'Admin Dashboard | BeautyBliss',
+      '/admin/appointments': 'Appointments | BeautyBliss Admin',
+      '/admin/schedule': 'Schedule Calendar | BeautyBliss Admin',
+      '/admin/services': 'Services Catalog | BeautyBliss Admin',
+      '/admin/staff': 'Specialists & Hours | BeautyBliss Admin',
+      '/admin/settings': 'Studio Settings | BeautyBliss Admin',
+      '/admin/logs': 'Activity Log | BeautyBliss Admin',
+    };
+    if (pathname.startsWith('/services/')) {
+      document.title = 'Treatment Details | BeautyBliss';
+    } else {
+      document.title = titles[pathname] || 'BeautyBliss | Luxury Beauty & Wellness Studio';
+    }
+  }, [pathname]);
+  return null;
+};
 import { CustomerNavbar } from './components/layout/CustomerNavbar';
 import { CustomerFooter } from './components/layout/CustomerFooter';
 import { AdminSidebar } from './components/layout/AdminSidebar';
@@ -43,6 +69,7 @@ export function App() {
   return (
     <BeautyBlissProvider>
       <BrowserRouter>
+        <RouteTitleUpdater />
         <Routes>
           <Route element={<CustomerLayout />}>
             <Route path="/" element={<Home />} />
